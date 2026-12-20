@@ -1,6 +1,6 @@
 # k-geo-dem
 
-K1819 · 高程模型采样 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1819 · 高程模型采样 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 数字高程模型 (DEM) 栅格双线性插值采样，支持 0..1000 亚像素分数坐标插值、NODATA (-32768) 空值拒绝与越界检测。
 
@@ -11,7 +11,7 @@ K1819 · 高程模型采样 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_dem;`：
 
 ```sh
-k add kense-labs/k-geo-dem --version "^0.1.0"
+k add kense-labs/k-geo-dem --version "^0.1.1"
 k lock
 k audit
 ```
