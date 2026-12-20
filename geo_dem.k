@@ -1,7 +1,7 @@
 namespace geo_dem;
 
 import std;
-import .internal.core;
+import .internal.geo_dem_core;
 
 struct DemGrid {
     rows:  i64     = 0,
@@ -44,6 +44,6 @@ fn elevation(g: DemGrid&, x_e3: i64, y_e3: i64) -> ElevationSample {
     if z00 == -32768 || z10 == -32768 || z01 == -32768 || z11 == -32768 {
         return ElevationSample { ok: false, rc: 3, .. };
     }
-    let z = core::bilerp_e3(z00, z10, z01, z11, fx, fy);
+    let z = geo_dem_core::bilerp_e3(z00, z10, z01, z11, fx, fy);
     return ElevationSample { ok: true, rc: 0, elevation_m: z };
 }

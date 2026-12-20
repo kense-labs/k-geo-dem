@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_dem_core;
 
 import std;
 
