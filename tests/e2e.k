@@ -17,5 +17,14 @@ fn main() {
     g2.cells[0] = 10; g2.cells[1] = 20; g2.cells[2] = 30; g2.cells[3] = 40;
     let c = geo_dem::elevation(g2, 1000, 0);
     assert(c.ok && c.elevation_m == 20);
+
+    var bad_g = geo_dem::DemGrid { rows: 1, cols: 1, .. };
+    let b1 = geo_dem::elevation(bad_g, 0, 0);
+    assert(!b1.ok && b1.rc == 1);
+    let b2 = geo_dem::elevation(g2, -1, 0);
+    assert(!b2.ok && b2.rc == 2);
+    assert(geo_dem::dem_diagnostic(0) == "ok");
+    assert(geo_dem::dem_diagnostic(1) == "invalid_dem_grid");
+    assert(geo_dem::dem_diagnostic(2) == "sample_out_of_bounds");
     print("E2E OK");
 }
