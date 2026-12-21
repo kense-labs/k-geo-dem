@@ -15,14 +15,14 @@ struct ElevationSample {
     elevation_m: i64  = 0,
 }
 
-fn dem_diagnostic(rc: i64) -> const u8[:] {
+inline fn dem_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_dem_grid"; }
     if rc == 2 { return "sample_out_of_bounds"; }
     return "nodata_cell_encountered";
 }
 
-fn elevation(g: DemGrid&, x_e3: i64, y_e3: i64) -> ElevationSample {
+inline fn elevation(g: DemGrid&, x_e3: i64, y_e3: i64) -> ElevationSample {
     if g.rows < 2 || g.cols < 2 || g.rows * g.cols > 64 {
         return ElevationSample { ok: false, rc: 1, .. };
     }
@@ -37,10 +37,12 @@ fn elevation(g: DemGrid&, x_e3: i64, y_e3: i64) -> ElevationSample {
     var fy = y_e3 - cy * 1000;
     if cx == g.cols - 1 { cx = g.cols - 2; fx = 1000; }
     if cy == g.rows - 1 { cy = g.rows - 2; fy = 1000; }
-    let z00 = g.cells[cy * g.cols + cx];
-    let z10 = g.cells[cy * g.cols + cx + 1];
-    let z01 = g.cells[(cy + 1) * g.cols + cx];
-    let z11 = g.cells[(cy + 1) * g.cols + cx + 1];
+    let r0 = cy * g.cols + cx;
+    let r1 = r0 + g.cols;
+    let z00 = g.cells[r0 & 63];
+    let z10 = g.cells[(r0 + 1) & 63];
+    let z01 = g.cells[r1 & 63];
+    let z11 = g.cells[(r1 + 1) & 63];
     if z00 == -32768 || z10 == -32768 || z01 == -32768 || z11 == -32768 {
         return ElevationSample { ok: false, rc: 3, .. };
     }
